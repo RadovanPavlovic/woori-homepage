@@ -112,16 +112,19 @@ function renderBoard(el) {
       if (limit) rows = rows.slice(0, limit);
       const pages = Math.max(1, Math.ceil(rows.length / per)); st.page = Math.min(st.page, pages);
       const show = limit ? rows : rows.slice((st.page - 1) * per, st.page * per);
-      const n0 = all.length;
+      const n0 = all.length, hc = all.some(r => r.cat);
       let body = '';
       if (mode === 'cards') body = `<div class="cards">${show.map(r => `<a class="card" href="${postHref(l, key, r.uid)}">${r.thumb ? `<img data-thumb="${r.thumb}" alt="">` : '<span class="noimg"></span>'}<div><time>${fmtDate(r.date)}</time><h4>${r.cat ? `<span class="badge">${esc(r.cat)}</span> ` : ''}${esc(r.title)}</h4></div></a>`).join('')}</div>`;
       else if (mode === 'promo') body = `<div class="tbl"><table class="ptable"><thead><tr><th>${T(l, 'no')}</th><th>${T(l, 'country')}</th><th>${T(l, 'city')}</th><th>${T(l, 'field')}</th><th>${T(l, 'company')}</th><th>${T(l, 'inquiry')}</th></tr></thead><tbody>${show.map((r, i) => { const f = k => (r.fields.find(x => x[0].startsWith(k)) || [, ''])[1];
           const n = r.notice ? `<span class="badge">${T(l, 'noticeBadge')}</span>` : r.no;
           return `<tr><td class="num">${n}</td><td>${esc(f(SITE.promoKeys[l][0]))}</td><td>${esc(f(SITE.promoKeys[l][1]))}</td><td>${esc(f(SITE.promoKeys[l][2]))}</td><td><a href="${postHref(l, key, r.uid)}">${esc(r.title)}</a></td><td>${esc(f(SITE.promoKeys[l][3]))}</td></tr>`; }).join('')}</tbody></table></div>`;
-      else body = `<div class="list">${show.map(r => `<a href="${postHref(l, key, r.uid)}"><span class="n">${r.no ?? ''}</span><span class="t">${r.cat ? `<span class="badge">${esc(r.cat)}</span>` : ''}${esc(r.title)}</span><span class="d">${fmtDate(r.date)}</span></a>`).join('')}</div>`;
+      else body = `<div class="tbl"><table class="ptable tlist"><thead><tr><th class="c-no">${T(l, 'no')}</th>${hc ? `<th class="c-cat">${l === 'en' ? 'Category' : '분류'}</th>` : ''}<th>${l === 'en' ? 'Title' : '제목'}</th><th class="c-date">${T(l, 'date')}</th></tr></thead><tbody>${show.map(r => `<tr><td class="num">${r.notice ? `<span class="badge">${T(l, 'noticeBadge')}</span>` : (r.no ?? '')}</td>${hc ? `<td>${r.cat ? `<span class="badge">${esc(r.cat)}</span>` : ''}</td>` : ''}<td><a href="${postHref(l, key, r.uid)}">${esc(r.title)}</a></td><td class="num">${fmtDate(r.date)}</td></tr>`).join('')}</tbody></table></div>`;
       const cats = [...new Set(all.map(r => r.cat).filter(Boolean))];
       const tools = limit ? '' : `<div class="btools"><span class="small">${T(l, 'total')} ${rows.length}</span>${cats.length ? `<div class="chips">${['', ...cats].map(c => `<button type="button" class="chip${st.cat === c ? ' on' : ''}" data-cat="${esc(c)}">${c ? esc(c) : T(l, 'all')}</button>`).join('')}</div>` : ''}<input class="bsearch" type="search" value="${esc(st.q)}" placeholder="${T(l, 'searchPh')}" aria-label="${T(l, 'searchPh')}"></div>`;
-      const pager = limit || pages < 2 ? '' : `<nav class="pager">${Array.from({ length: pages }, (_, i) => `<button type="button" data-p="${i + 1}"${i + 1 === st.page ? ' aria-current="page"' : ''}>${i + 1}</button>`).join('')}</nav>`;
+      const blk = Math.floor((st.page - 1) / 10) * 10 + 1, end = Math.min(blk + 9, pages), en = l === 'en';
+      const pb = (p, g, lb, off) => `<button type="button" data-p="${p}"${off ? ' disabled' : ''} aria-label="${lb}">${g}</button>`;
+      const nums = Array.from({ length: end - blk + 1 }, (_, i) => blk + i).map(p => `<button type="button" data-p="${p}"${p === st.page ? ' aria-current="page"' : ''}>${p}</button>`).join('');
+      const pager = limit ? '' : `<nav class="pager">${pb(1, '«', en ? 'First page' : '처음 페이지', st.page === 1)}${pb(st.page - 1, '‹', en ? 'Previous page' : '이전 페이지', st.page === 1)}${nums}${pb(st.page + 1, '›', en ? 'Next page' : '다음 페이지', st.page === pages)}${pb(pages, '»', en ? 'Last page' : '마지막 페이지', st.page === pages)}</nav>`;
       el.innerHTML = tools + (rows.length ? body : `<p class="small">${T(l, 'noResults')}</p>`) + pager; fillThumbs(el);
       const inp = $('.bsearch', el);
       if (inp) { inp.oninput = () => { st.q = inp.value; st.page = 1; const pos = inp.selectionStart; draw(); const n = $('.bsearch', el); n.focus(); n.setSelectionRange(pos, pos); }; }
@@ -229,4 +232,3 @@ const toTop = $('#toTop'); toTop.addEventListener('click', () => scrollTo({ top:
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 400), { passive: true });
 
 addEventListener('hashchange', route); route();
-
