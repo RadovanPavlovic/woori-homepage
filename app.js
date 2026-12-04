@@ -68,6 +68,14 @@ $$('[data-tabs]').forEach(tl => {
     if (grp === 'faq') { setFaqCat(page, b.dataset.t); return; }
     $$(`[data-pane="${grp}"]`, page).forEach(p => p.hidden = p.dataset.id !== b.dataset.t); });
 });
+$$('section.page[data-page*="svc-"]').forEach(pg => {
+  const box = $('.phead .wrap > div', pg); if (!box) return;
+  const links = $$('a.btn[href$="faq"], a.btn[href$="promo"]', pg).sort((a, b) => /faq$/.test(b.getAttribute('href')) - /faq$/.test(a.getAttribute('href')));
+  if (!links.length) return;
+  const row = document.createElement('div'); row.className = 'phead-links';
+  links.forEach(a => { const blk = a.parentElement; row.append(a); if (blk.classList.contains('block') && !blk.children.length && !blk.textContent.trim()) blk.remove(); });
+  box.append(row);
+});
 $$('[data-faqcat]').forEach(a => a.addEventListener('click', () => setTimeout(() => setFaqCat($(`[data-page="${pre(langOf(a))}faq"]`), a.dataset.faqcat), 0)));
 $$('[data-topic]').forEach(a => a.addEventListener('click', () => setTimeout(() => { const s = $(`[data-page="${pre(langOf(a))}contact"] select`); if (s) s.value = a.dataset.topic; }, 0)));
 
@@ -160,9 +168,19 @@ function renderBoard(el) {
       const pb = (p, g, lb, off) => `<button type="button" data-p="${p}"${off ? ' disabled' : ''} aria-label="${lb}">${g}</button>`;
       const nums = Array.from({ length: end - blk + 1 }, (_, i) => blk + i).map(p => `<button type="button" data-p="${p}"${p === st.page ? ' aria-current="page"' : ''}>${p}</button>`).join('');
       const pager = limit ? '' : `<nav class="pager">${pb(1, '«', en ? 'First page' : '처음 페이지', st.page === 1)}${pb(st.page - 1, '‹', en ? 'Previous page' : '이전 페이지', st.page === 1)}${nums}${pb(st.page + 1, '›', en ? 'Next page' : '다음 페이지', st.page === pages)}${pb(pages, '»', en ? 'Last page' : '마지막 페이지', st.page === pages)}</nav>`;
-      el.innerHTML = tools + (rows.length ? body : `<p class="small">${T(l, 'noResults')}</p>`) + pager; fillThumbs(el);
+      const html = tools + (rows.length ? body : `<p class="small">${T(l, 'noResults')}</p>`) + pager;
+      const old = $('.bsearch', el);
+      if (old && document.activeElement === old) {
+        const t = document.createElement('div'); t.innerHTML = html;
+        const bt = $('.btools', el), nt = $('.btools', t);
+        $$(':scope > :not(.bsearch)', bt).forEach(n => n.remove());
+        [...nt.children].filter(n => !n.classList.contains('bsearch')).reverse().forEach(n => bt.prepend(n));
+        while (bt.nextSibling) bt.nextSibling.remove();
+        while (nt.nextSibling) el.append(nt.nextSibling);
+      } else el.innerHTML = html;
+      fillThumbs(el);
       const inp = $('.bsearch', el);
-      if (inp) { inp.oninput = () => { st.q = inp.value; st.page = 1; const pos = inp.selectionStart; draw(); const n = $('.bsearch', el); n.focus(); n.setSelectionRange(pos, pos); }; }
+      if (inp) inp.oninput = () => { st.q = inp.value; st.page = 1; draw(); };
       $$('[data-p]', el).forEach(b => b.onclick = () => { st.page = +b.dataset.p; draw(); el.scrollIntoView({ block: 'start' }); });
       $$('.chips [data-cat]', el).forEach(b => b.onclick = () => { st.cat = b.dataset.cat; st.page = 1; draw(); });
     };

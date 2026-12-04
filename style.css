@@ -301,10 +301,10 @@ header.top:not(.solid) .logo .c{display:none} header.top:not(.solid) .logo .w{di
 .top .lang{display:flex;margin-left:auto;gap:10px;font-size:13px;letter-spacing:.06em;color:var(--on-hero-muted)}
 .top .lang b{color:var(--on-hero)} .top .lang a{color:var(--on-hero-muted)}
 header.top.solid .lang b{color:var(--ink)} header.top.solid .lang a,header.top.solid .lang span{color:var(--muted)}
-.menu-t{display:grid!important;place-items:center;margin-left:8px;width:48px;height:48px;border:0;background:none;border-radius:12px;cursor:pointer;color:var(--on-hero)}
-.menu-t svg{width:22px;height:22px;fill:currentColor}
-.menu-t:hover{background:rgba(255,255,255,.12)}
-header.top.solid .menu-t{color:var(--brand)} header.top.solid .menu-t:hover{background:var(--sunk)}
+.menu-t{display:grid!important;place-items:center;margin-left:8px;width:27px;height:48px;border:0;background:none;border-radius:0;cursor:pointer;color:var(--on-hero)}
+.menu-t svg{width:27px;height:27px;fill:currentColor}
+.menu-t:hover,header.top.solid .menu-t:hover{background:none}
+header.top.solid .menu-t{color:var(--brand)}
 body.lock{overflow:hidden}
 .page:not([data-page="home"]):not([data-page="en-home"]){padding-top:76px}
 
@@ -443,3 +443,8 @@ body[data-lang="ko"] header.top.solid .lang .lang-ko,body[data-lang="en"] header
 
 .yt{display:block;width:100%;max-width:none;margin:10px 0 28px}
 .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+
+.phead .wrap > div{position:relative}
+.phead-links{position:absolute;left:0;top:100%;margin-top:16px;display:flex;flex-wrap:nowrap;gap:20px;white-space:nowrap}
+.phead-links .btn{color:#fff!important;background:transparent;border:1px solid rgba(255,255,255,.6)}
+.phead-links .btn:hover{background:rgba(255,255,255,.14)}
