@@ -101,6 +101,41 @@ function fillImgs(el, idx) {
 const postHref = (l, b, uid) => `#${pre(l)}p-${b}-${uid}`;
 const fmtDate = d => (d || '').replace(/-/g, '.');
 
+/* 영상/썸네일 보정: '게시판키-uid' */
+const YT = {
+  'story-259': [['HRD', 'ILYY33RBIyI'], ['ACCOUNTING', 'MD6E_OSLgF4'], ['COMPANY', '66g3f6hudUg'], ['KITAS', 'Al3BknRhkAw'], ['KITAS Lapangan', 'nY8gIe6p6Zs'], ['S.I.D', 'VTFW3myiXwM'], ['Trading', '0StBrGzZLCo'], ['Uri Tour', '3U5gZGg6ES0']],
+  'story-145': [['보실까요', '89YcpjCQDW4']],
+  'story-143': [['망기스', 'xFy6XywZFbI', 1]],
+};
+const THUMB_FIX = { 'story-259': 'img/story-259.jpg' };
+const ytId = u => { const m = String(u).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m ? m[1] : u; };
+const ytList = (b, uid) => { const v = YT[`${b}-${uid}`]; return !v ? [] : (Array.isArray(v) ? v : [['', v]]).map(([t, u]) => [t, ytId(u)]); };
+const thumbFix = (b, uid) => THUMB_FIX[`${b}-${uid}`] || (ytList(b, uid)[0] ? `https://i.ytimg.com/vi/${ytList(b, uid)[0][1]}/hqdefault.jpg` : '');
+function placeVideos(box, b, uid) {
+  const vids = ytList(b, uid); if (!vids.length) return;
+  const body = $('.post-body', box), nodes = [], w = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) nodes.push(n);
+  let from = 0;
+  vids.forEach(([key, id, skip]) => {
+    const fig = document.createElement('figure'); fig.className = 'yt';
+    fig.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}" title="${esc(key || 'YouTube')}" allowfullscreen loading="lazy"></iframe>`;
+    const k = key.toLowerCase(); let hit = -1;
+    if (k) for (let i = from; i < nodes.length; i++) if (nodes[i].nodeValue.toLowerCase().includes(k)) { hit = i; break; }
+    if (hit < 0) { body.append(fig); return; }
+    from = hit + 1;
+    let blk = nodes[hit].parentElement;
+    while (blk !== body && !/^(P|DIV|LI|H[1-6])$/.test(blk.tagName)) blk = blk.parentElement;
+    let ref = blk !== body && (skip || blk.textContent.trim().length < key.length + 40) ? blk : nodes[hit];
+    for (let i = 0; i < (skip || 0); i++) { let s = ref.nextSibling; while (s && !(s.nodeType === 1 && (s.matches('img,picture') || s.querySelector('img')))) s = s.nextSibling; if (!s) break; ref = s; }
+    ref.after(fig);
+    for (let s = fig.nextSibling; s; s = fig.nextSibling) {
+      if (s.nodeType === 3) { if (s.nodeValue.trim()) break; s.remove(); continue; }
+      if (s.nodeType !== 1 || s.matches('img,iframe,video,figure,picture,a,table,ul,ol') || s.querySelector('img,iframe,video,figure,picture') || s.textContent.trim()) break;
+      s.remove();
+    }
+  });
+}
+
 function renderBoard(el) {
   const l = langOf(el), key = el.dataset.board, mode = el.dataset.mode || 'list', per = +(el.dataset.per || 10), limit = +(el.dataset.limit || 0);
   boardLoad(l).then(B => {
@@ -114,7 +149,7 @@ function renderBoard(el) {
       const show = limit ? rows : rows.slice((st.page - 1) * per, st.page * per);
       const n0 = all.length, hc = all.some(r => r.cat);
       let body = '';
-      if (mode === 'cards') body = `<div class="cards">${show.map(r => `<a class="card" href="${postHref(l, key, r.uid)}">${r.thumb ? `<img data-thumb="${r.thumb}" alt="">` : '<span class="noimg"></span>'}<div><time>${fmtDate(r.date)}</time><h4>${r.cat ? `<span class="badge">${esc(r.cat)}</span> ` : ''}${esc(r.title)}</h4></div></a>`).join('')}</div>`;
+      if (mode === 'cards') body = `<div class="cards">${show.map(r => `<a class="card" href="${postHref(l, key, r.uid)}">${r.thumb ? `<img data-thumb="${r.thumb}" alt="">` : thumbFix(key, r.uid) ? `<img src="${thumbFix(key, r.uid)}" alt="">` : '<span class="noimg"></span>'}<div><time>${fmtDate(r.date)}</time><h4>${r.cat ? `<span class="badge">${esc(r.cat)}</span> ` : ''}${esc(r.title)}</h4></div></a>`).join('')}</div>`;
       else if (mode === 'promo') body = `<div class="tbl"><table class="ptable"><thead><tr><th>${T(l, 'no')}</th><th>${T(l, 'country')}</th><th>${T(l, 'city')}</th><th>${T(l, 'field')}</th><th>${T(l, 'company')}</th><th>${T(l, 'inquiry')}</th></tr></thead><tbody>${show.map((r, i) => { const f = k => (r.fields.find(x => x[0].startsWith(k)) || [, ''])[1];
           const n = r.notice ? `<span class="badge">${T(l, 'noticeBadge')}</span>` : r.no;
           return `<tr><td class="num">${n}</td><td>${esc(f(SITE.promoKeys[l][0]))}</td><td>${esc(f(SITE.promoKeys[l][1]))}</td><td>${esc(f(SITE.promoKeys[l][2]))}</td><td><a href="${postHref(l, key, r.uid)}">${esc(r.title)}</a></td><td>${esc(f(SITE.promoKeys[l][3]))}</td></tr>`; }).join('')}</tbody></table></div>`;
@@ -151,6 +186,7 @@ function renderPost(l, b, uid) {
     box.innerHTML = `<header class="post-h">${r.cat ? `<span class="badge">${esc(r.cat)}</span>` : ''}<h2>${esc(r.title)}</h2><div class="post-meta">${r.author ? `<span>${T(l, 'author')} ${esc(r.author)}</span>` : ''}<span>${T(l, 'date')} ${fmtDate(r.date)}</span></div></header>
       ${r.trNote ? `<p class="notice-box">${T(l, 'trNote')}</p>` : ''}${fields}<div class="post-body">${r.html || ''}</div>${att}
       <nav class="post-nav">${prev ? `<a href="${postHref(l, b, prev.uid)}"><small>${T(l, 'prev')}</small>${esc(prev.title)}</a>` : '<span></span>'}<a class="btn sec sm" href="#${pre(l)}${meta.page}">${T(l, 'toList')}</a>${next ? `<a href="${postHref(l, b, next.uid)}" class="r"><small>${T(l, 'next')}</small>${esc(next.title)}</a>` : '<span></span>'}</nav>`;
+    placeVideos(box, b, uid);
     fillImgs(box, B._img || {});
     document.title = r.title + ' – ' + T(l, 'siteName');
   });
