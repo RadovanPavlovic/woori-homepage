@@ -107,9 +107,9 @@ const YT = {
   'story-145': [['보실까요', '89YcpjCQDW4']],
   'story-143': [['망기스', 'xFy6XywZFbI', 1]],
 };
-const THUMB_FIX = { 'story-259': 'img/story-259.jpg' };
+const THUMB_FIX = { 'story-259': 'img/story-259.jpg', 'story-37': 'img/story-37.jpg', 'property-42': 'img/property-42.jpg' };
 const ytId = u => { const m = String(u).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m ? m[1] : u; };
-const ytList = (b, uid) => { const v = YT[`${b}-${uid}`]; return !v ? [] : (Array.isArray(v) ? v : [['', v]]).map(([t, u]) => [t, ytId(u)]); };
+const ytList = (b, uid) => { const v = YT[`${b}-${uid}`]; return !v ? [] : (Array.isArray(v) ? v : [['', v]]).map(([t, u, s]) => [t, ytId(u), s]); };
 const thumbFix = (b, uid) => THUMB_FIX[`${b}-${uid}`] || (ytList(b, uid)[0] ? `https://i.ytimg.com/vi/${ytList(b, uid)[0][1]}/hqdefault.jpg` : '');
 function placeVideos(box, b, uid) {
   const vids = ytList(b, uid); if (!vids.length) return;
