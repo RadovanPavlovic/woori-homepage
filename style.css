@@ -192,8 +192,8 @@ nav.main>a:hover,nav.main .dd>button:hover,nav.main a.on,nav.main .dd.on>button{
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
 .steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);align-items:baseline;min-width:0}
 .steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--f-mono);color:var(--brand);font-weight:500}
-.steps .code{font-family:var(--f-mono);font-size:14px;font-weight:500;color:var(--ink)}
-.steps .ko{color:var(--muted);font-size:15px}
+.steps .code{display:block;font-family:var(--f-display);font-size:16px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:4px}
+.steps .ko{display:block;color:var(--muted);font-size:15px;line-height:1.7}
 .steps .note{display:block;font-size:13px;color:var(--leaf)}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:f}
 .flow li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:600;font-family:var(--f-display);font-size:16px}
@@ -397,12 +397,12 @@ body[data-lang="ko"] header.top.solid .lang .lang-ko,body[data-lang="en"] header
 .pager button:disabled{opacity:.4;cursor:default}
 .ptable{table-layout:fixed}
 .ptable.tlist{min-width:0}
-.ptable .c-no{width:76px}.ptable .c-cat{width:130px}.ptable .c-date{width:120px}
-.ptable th:first-child,.ptable td:first-child{padding-left:8px;padding-right:0}
+.ptable .c-no{width:88px}.ptable .c-cat{width:130px}.ptable .c-date{width:120px}
+.ptable th:first-child,.ptable td:first-child{padding-left:20px;padding-right:0}
 .ptable td:first-child+td{padding-left:8px}
 @font-face{font-family:"dots";src:local("Arial"),local("Helvetica"),local("Liberation Sans");unicode-range:U+2026}
 .ptable:not(.tlist) td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"dots",var(--f-body)}
-.ptable:not(.tlist) th:nth-child(1){width:76px}
+.ptable:not(.tlist) th:nth-child(1){width:88px}
 .ptable:not(.tlist) th:nth-child(2){width:14%}
 .ptable:not(.tlist) th:nth-child(3){width:11%}
 .ptable:not(.tlist) th:nth-child(4){width:11.5%}
