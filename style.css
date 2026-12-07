@@ -441,8 +441,8 @@ body[data-lang="ko"] header.top.solid .lang .lang-ko,body[data-lang="en"] header
 .chat-fab a:hover .tip,.chat-fab a:focus-visible .tip{opacity:1}
 @media (max-width:600px){.chat-fab{gap:8px;right:12px;bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 56px)}.chat-fab a{width:40px;height:40px;box-shadow:0 4px 12px rgba(0,0,0,.2)}.chat-fab svg{width:22px;height:22px}.chat-fab .nb svg{width:18px;height:18px}.to-top{width:44px;height:44px;right:10px!important;bottom:max(16px,env(safe-area-inset-bottom,0px))!important}}
 
-.yt{display:block;width:100%;max-width:none;margin:10px 0 28px}
-.yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.post-body .yt{display:block;width:100%;max-width:none;margin:10px 0 28px}
+.post-body .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 
 .phead .wrap > div{position:relative}
 .phead-links{position:absolute;left:0;top:100%;margin-top:16px;display:flex;flex-wrap:nowrap;gap:20px;white-space:nowrap}
