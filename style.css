@@ -167,7 +167,7 @@ nav.main>a:hover,nav.main .dd>button:hover,nav.main a.on,nav.main .dd.on>button{
 .subnav a.on{color:var(--brand);border-color:var(--brand)}
 
 /* Content blocks */
-.content{display:grid;gap:56px;padding-block:64px 88px}
+.content{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding-block:64px 88px}
 .block h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:18px;display:flex;align-items:center;gap:12px}
 .block h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--leaf);flex:none}
 .block h2.ceo-title{font-size:clamp(26px,3vw,34px);color:var(--ink);margin-bottom:24px}
@@ -445,6 +445,8 @@ body[data-lang="ko"] header.top.solid .lang .lang-ko,body[data-lang="en"] header
 .post-body .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 
 .phead .wrap > div{position:relative}
-.phead-links{position:absolute;left:0;top:100%;margin-top:16px;display:flex;flex-wrap:nowrap;gap:20px;white-space:nowrap}
+.phead-links{position:absolute;left:0;top:100%;margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 20px;width:max-content;max-width:calc(100vw - 40px)}
 .phead-links .btn{color:#fff!important;background:transparent;border:1px solid rgba(255,255,255,.6)}
 .phead-links .btn:hover{background:rgba(255,255,255,.14)}
+
+td .gl{display:block;position:relative;left:-28px;width:calc(100% + 28px)}
