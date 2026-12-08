@@ -149,6 +149,7 @@ function renderBoard(el) {
   boardLoad(l).then(B => {
     const all = B[key] || [];
     const st = el.state || (el.state = { q: '', page: 1, cat: '' });
+    const bsNow = () => (el.clientWidth && el.clientWidth < 620) ? 5 : 10;
     const draw = () => {
       const q = st.q.toLowerCase();
       let rows = all.filter(r => (!q || (r.title + ' ' + (r.text || '') + ' ' + (r.fields || []).map(f => f[1]).join(' ')).toLowerCase().includes(q)) && (!st.cat || (r.cat || '') === st.cat));
@@ -164,7 +165,7 @@ function renderBoard(el) {
       else body = `<div class="tbl"><table class="ptable tlist"><thead><tr><th class="c-no">${T(l, 'no')}</th>${hc ? `<th class="c-cat">${l === 'en' ? 'Category' : '분류'}</th>` : ''}<th>${l === 'en' ? 'Title' : '제목'}</th><th class="c-date">${T(l, 'date')}</th></tr></thead><tbody>${show.map(r => `<tr><td class="num">${r.notice ? `<span class="badge">${T(l, 'noticeBadge')}</span>` : (r.no ?? '')}</td>${hc ? `<td>${r.cat ? `<span class="badge">${esc(r.cat)}</span>` : ''}</td>` : ''}<td><a href="${postHref(l, key, r.uid)}">${esc(r.title)}</a></td><td class="num">${fmtDate(r.date)}</td></tr>`).join('')}</tbody></table></div>`;
       const cats = [...new Set(all.map(r => r.cat).filter(Boolean))];
       const tools = limit ? '' : `<div class="btools"><span class="small">${T(l, 'total')} ${rows.length}</span>${cats.length ? `<div class="chips">${['', ...cats].map(c => `<button type="button" class="chip${st.cat === c ? ' on' : ''}" data-cat="${esc(c)}">${c ? esc(c) : T(l, 'all')}</button>`).join('')}</div>` : ''}<input class="bsearch" type="search" value="${esc(st.q)}" placeholder="${T(l, 'searchPh')}" aria-label="${T(l, 'searchPh')}"></div>`;
-      const blk = Math.floor((st.page - 1) / 10) * 10 + 1, end = Math.min(blk + 9, pages), en = l === 'en';
+      const bs = bsNow(), blk = Math.floor((st.page - 1) / bs) * bs + 1, end = Math.min(blk + bs - 1, pages), en = l === 'en';
       const pb = (p, g, lb, off) => `<button type="button" data-p="${p}"${off ? ' disabled' : ''} aria-label="${lb}">${g}</button>`;
       const nums = Array.from({ length: end - blk + 1 }, (_, i) => blk + i).map(p => `<button type="button" data-p="${p}"${p === st.page ? ' aria-current="page"' : ''}>${p}</button>`).join('');
       const pager = limit ? '' : `<nav class="pager">${pb(1, '«', en ? 'First page' : '처음 페이지', st.page === 1)}${pb(st.page - 1, '‹', en ? 'Previous page' : '이전 페이지', st.page === 1)}${nums}${pb(st.page + 1, '›', en ? 'Next page' : '다음 페이지', st.page === pages)}${pb(pages, '»', en ? 'Last page' : '마지막 페이지', st.page === pages)}</nav>`;
@@ -185,6 +186,8 @@ function renderBoard(el) {
       $$('.chips [data-cat]', el).forEach(b => b.onclick = () => { st.cat = b.dataset.cat; st.page = 1; draw(); });
     };
     draw();
+    let lastBs = bsNow();
+    addEventListener('resize', () => { if (!el.clientWidth) return; const b = bsNow(); if (b !== lastBs) { lastBs = b; draw(); } });
   }).catch(() => { el.innerHTML = `<p class="small">${T(l, 'loadFail')}</p>`; });
 }
 
