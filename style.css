@@ -336,8 +336,9 @@ body.lock{overflow:hidden}
 .hero2 h1 span{color:var(--leaf)}
 .hero2 .hcopy p{font-size:clamp(16px,1.4vw,19px);color:#fff;max-width:none}
 .hbar{position:absolute;left:0;right:0;bottom:0;margin:0 auto;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
-.htabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.35)}
-.htabs a{position:relative;display:block;text-align:center;padding:22px 6px 20px;color:var(--on-hero-muted);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:color .2s}
+.htabs{display:grid;grid-template-columns:repeat(7,minmax(max-content,1fr));overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.35)}
+.htabs::-webkit-scrollbar{display:none}
+.htabs a{position:relative;display:block;text-align:center;padding:22px 14px 20px;color:var(--on-hero-muted);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:color .2s}
 .htabs a[aria-selected="true"]{color:var(--on-hero)}
 @media (min-width:761px){.htabs a[aria-selected="true"]{color:transparent}}
 .hcard{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));left:0;width:160px;z-index:3;background:var(--surface);color:var(--ink);text-decoration:none;padding:9px 12px 12px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;pointer-events:none;transition:left .45s cubic-bezier(.2,.7,.2,1),opacity .2s,visibility .2s;box-shadow:0 20px 40px rgba(0,0,0,.25)}
@@ -350,7 +351,7 @@ body.lock{overflow:hidden}
 @media (max-width:760px){
   .hero2 .hcopy{transform:translateY(-75%)}
   .htabs{display:flex;overflow-x:auto;scrollbar-width:none}.htabs::-webkit-scrollbar{display:none}
-  .htabs a{flex:none;padding:18px 16px}
+  .htabs a{flex:a 0 auto;padding:18px 16px}
   .hcard{position:relative;bottom:auto;width:auto;margin-bottom:0;padding:16px 18px}
   .hcard:not(.on){display:none}
   .hcard b{font-size:18px}
@@ -450,3 +451,5 @@ body[data-lang="ko"] header.top.solid .lang .lang-ko,body[data-lang="en"] header
 .phead-links .btn:hover{background:rgba(255,255,255,.14)}
 
 td .gl{display:block;position:relative;left:-28px;width:calc(100% + 28px)}
+
+@media (max-width:760px){.htabs a{flex:1 0 auto!important}}

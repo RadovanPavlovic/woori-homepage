@@ -270,7 +270,7 @@ $$('.hero2').forEach(hero => {
     $('.hc-no', hcard).textContent = String(hi + 1).padStart(2, '0'); $('.hc-t', hcard).textContent = s.t; $('.hc-s', hcard).textContent = s.s; hcard.href = `#${p}svc-${k}`;
     const tab = htabs.children[hi];
     const first = !hcard.classList.contains('on'); if (first) hcard.style.transition = 'none';
-    if (innerWidth > 760) { hcard.style.width = tab.offsetWidth + 'px'; hcard.style.left = tab.offsetLeft + 'px'; fitCard(s); }
+    if (innerWidth > 760) { hcard.style.width = tab.offsetWidth + 'px'; hcard.style.left = (tab.offsetLeft - htabs.scrollLeft) + 'px'; fitCard(s); }
     else { hcard.style.width = ''; hcard.style.left = ''; hcard.style.minHeight = ''; htabs.scrollLeft = tab.offsetLeft - 20; }
     hcard.classList.add('on'); if (first) { void hcard.offsetWidth; hcard.style.transition = ''; } };
   const hide = () => { hcard.classList.remove('on'); $$('a', htabs).forEach(a => a.setAttribute('aria-selected', 'false')); };
@@ -278,6 +278,7 @@ $$('.hero2').forEach(hero => {
   htabs.addEventListener('focusin', e => { const a = e.target.closest('a'); if (a) { show(ORDER.indexOf(a.dataset.k)); clearInterval(timer); } });
   $('.hbar', hero).addEventListener('mouseleave', hide);
   const sync = () => { if (!hcard.classList.contains('on')) return; hcard.style.transition = 'none'; show(hi); void hcard.offsetWidth; hcard.style.transition = ''; };
+  htabs.addEventListener('scroll', () => { if (innerWidth > 760) sync(); }, { passive: true });
   addEventListener('resize', sync); addEventListener('hashchange', () => requestAnimationFrame(sync));
 });
 
