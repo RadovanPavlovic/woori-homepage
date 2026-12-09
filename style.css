@@ -180,7 +180,6 @@ nav.main>a:hover,nav.main .dd>button:hover,nav.main a.on,nav.main .dd.on>button{
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;min-width:0}
 .panel h3{font-size:19px;margin-bottom:10px}
 .panel p,.panel li{color:var(--muted);font-size:15px}
 .panel ul{margin:0;padding-left:18px;display:grid;gap:4px}
@@ -296,7 +295,7 @@ footer .links{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-
 /* ===== v3: full-screen hero + side menu (reference format) ===== */
 header.top{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;transition:background .3s,border-color .3s}
 header.top.solid{background:var(--surface);border-bottom-color:var(--line)}
-.top .wrap{height:76px}
+.top .wrap{height:64px}
 header.top:not(.solid) .logo .c{display:none} header.top:not(.solid) .logo .w{display:inline-block}
 .top .lang{display:flex;margin-left:auto;gap:10px;font-size:13px;letter-spacing:.06em;color:var(--on-hero-muted)}
 .top .lang b{color:var(--on-hero)} .top .lang a{color:var(--on-hero-muted)}
