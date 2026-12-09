@@ -452,3 +452,20 @@ body[data-lang="ko"] header.top.solid .lang .lang-ko,body[data-lang="en"] header
 td .gl{display:block;position:relative;left:-28px;width:calc(100% + 28px)}
 
 @media (max-width:760px){.htabs a{flex:1 0 auto!important}}
+@media (max-width:760px){
+  footer .f-mid{gap:0;padding-bottom:0;border-top:1px solid rgba(255,255,255,.12);border-bottom:0}
+  footer .f-col{border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .f-col h4{display:flex;justify-content:space-between;align-items:center;margin:0;padding:16px 4px 16px 0;font-size:15px;cursor:pointer}
+  footer .f-col h4::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+  footer .f-col.open h4::after{transform:rotate(-135deg)}
+  footer .f-col .links{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:max-content;gap:8px 24px;justify-content:start;max-height:0;overflow:hidden;padding:0;transition:max-height .3s ease,padding .3s ease}
+  footer .f-col.open .links{max-height:260px;padding:0 0 16px}
+}
+@media (max-width:760px){
+  footer .f-bottom{display:flex;flex-direction:column;gap:20px}
+  footer .f-bottom .f-info:first-child{order:2}
+  footer .f-bottom .f-info:last-child{order:1}
+}
+.contact-line .btn{margin-left:auto}
+.contact-line.wrapped .btn{margin-left:0}
+.contact-line .copy{display:inline-grid;place-items:center;width:32px;height:32px;padding:0}

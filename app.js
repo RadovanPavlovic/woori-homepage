@@ -8,7 +8,7 @@ const pre = l => l === 'en' ? 'en-' : '';
 const T = (l, k) => SITE.ui[l][k] ?? k;
 
 const ICON = {
-  consulting: '<path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M3 21h18"/>',
+  consulting: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>',
   corporate: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',
   visa: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
   export: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
@@ -20,9 +20,10 @@ const ICON = {
 /* ---------- services grid ---------- */
 $$('[data-bento]').forEach(el => {
   const l = langOf(el), p = pre(l);
-  el.innerHTML = SITE.svc[l].map(s => s.big
-    ? `<a class="svc big" href="#${p}svc-${s.k}"><img src="img/svc-consult.jpg" alt=""><div class="eyebrow">One-stop</div><h3>${s.t}</h3><p>${s.l}</p><span class="more">${T(l, 'more')} →</span></a>`
-    : `<a class="svc${s.k === 'realestate' || s.k === 'labor' ? ' wide' : ''}" href="#${p}svc-${s.k}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[s.k]}</svg></span><h3>${s.t}</h3><p>${s.l}</p><span class="more">Learn More →</span></a>`).join('');
+  const ord = ['consulting', 'corporate', 'visa', 'realestate', 'labor', 'recruit', 'export'];
+  const list = ord.map(k => SITE.svc[l].find(s => s.k === k)).filter(Boolean);
+  el.innerHTML = list.map(s =>
+    `<a class="svc" href="#${p}svc-${s.k}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[s.k]}</svg></span><h3>${s.t}</h3><p>${s.l}</p><span class="more">Learn More →</span></a>`).join('');
 });
 
 /* ---------- permit steps ---------- */
@@ -34,9 +35,11 @@ $$('[data-steps]').forEach(ol => {
 /* ---------- contact lines ---------- */
 $$('.contact-line').forEach(el => {
   const l = langOf(el), m = el.dataset.mail, role = el.dataset.role;
-  el.innerHTML = `<b>${T(l, 'pic')}</b><span class="mono">${m}</span>${role ? `<span class="small">/ ${T(l, 'teamManager')}</span>` : ''}<button class="copy" type="button">${T(l, 'copy')}</button><a class="btn pri sm" href="#${pre(l)}contact" style="margin-left:auto">${T(l, 'onlineInquiry')} →</a>`;
+  el.innerHTML = `<b>${T(l, 'pic')}</b><span class="mono">${m}</span><button class="copy" type="button" aria-label="${T(l, 'copy')}" title="${T(l, 'copy')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><a class="btn pri sm" href="#${pre(l)}contact">${T(l, 'onlineInquiry')} →</a>`;
+  const fit = () => { const b = $('.btn', el), f = el.firstElementChild; if (!b || !f || !f.offsetWidth) return; el.classList.toggle('wrapped', b.offsetTop > f.offsetTop + 4); };
+  new ResizeObserver(fit).observe(el);
   $('.copy', el).onclick = e => { const b = e.currentTarget;
-    navigator.clipboard.writeText(m).then(() => { b.textContent = T(l, 'copied'); }, () => { const r = document.createRange(); r.selectNodeContents($('.mono', el)); getSelection().removeAllRanges(); getSelection().addRange(r); }); };
+    navigator.clipboard.writeText(m).then(() => { const b0 = b.innerHTML; b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>'; setTimeout(() => { b.innerHTML = b0; }, 1500); }, () => { const r = document.createRange(); r.selectNodeContents($('.mono', el)); getSelection().removeAllRanges(); getSelection().addRange(r); }); };
 });
 
 /* ---------- service sub-nav ---------- */
@@ -289,4 +292,14 @@ $$('.hero2').forEach(hero => {
 const toTop = $('#toTop'); toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 400), { passive: true });
 
+/* ---------- footer accordion (mobile) ---------- */
+$$('footer .f-col h4').forEach(h => {
+  h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
+  const t = () => { if (innerWidth > 760) return; const c = h.parentElement; c.classList.toggle('open'); h.setAttribute('aria-expanded', c.classList.contains('open')); };
+  h.addEventListener('click', t);
+  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+});
+
+/* ---------- company years (올해 - 2002) ---------- */
+$$('[data-years]').forEach(e => { e.textContent = new Date().getFullYear() - 2003; });
 addEventListener('hashchange', route); route();
