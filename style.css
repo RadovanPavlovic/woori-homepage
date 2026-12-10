@@ -398,16 +398,27 @@ body[data-lang="ko"] header.top.solid .lang .lang-ko,body[data-lang="en"] header
 @media (max-width:520px){.pager{gap:4.5px}.pager button{min-width:29px;height:29px;border-radius:8px;font-size:10.5px}}
 .ptable{table-layout:fixed}
 .ptable.tlist{min-width:0}
-.ptable .c-no{width:88px}.ptable .c-cat{width:130px}.ptable .c-date{width:120px}
-.ptable th:first-child,.ptable td:first-child{padding-left:20px;padding-right:0}
-.ptable td:first-child+td{padding-left:8px}
+/* 칸 사이 20px (좌우 10px씩), 양끝 여백 20px */
+.ptable th,.ptable td{padding-left:10px;padding-right:10px}
+.ptable th:first-child,.ptable td:first-child{padding-left:20px}
+.ptable th:last-child,.ptable td:last-child{padding-right:20px}
+
+/* 글씨형 게시판: 번호 9999 / 날짜 9999.09.09 / 분류 '비자공통' 기준, 나머지는 제목 */
+.ptable.tlist .c-no{width:64px}
+.ptable.tlist .c-cat{width:88px}
+.ptable.tlist .c-date{width:106px}
+body[data-lang="en"] .ptable.tlist .c-cat{width:130px}  /* 영문 분류명이 더 길어서 */
 @font-face{font-family:"dots";src:local("Arial"),local("Helvetica"),local("Liberation Sans");unicode-range:U+2026}
 .ptable:not(.tlist) td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"dots",var(--f-body)}
-.ptable:not(.tlist) th:nth-child(1){width:88px}
-.ptable:not(.tlist) th:nth-child(2){width:14%}
-.ptable:not(.tlist) th:nth-child(3){width:11%}
-.ptable:not(.tlist) th:nth-child(4){width:11.5%}
-.ptable:not(.tlist) th:nth-child(6){width:23%}
+.ptable:not(.tlist){min-width:880px}
+.ptable:not(.tlist) th:nth-child(1){width:94px}
+.ptable:not(.tlist) th:nth-child(2){width:116px}
+.ptable:not(.tlist) th:nth-child(3){width:112px}
+.ptable:not(.tlist) th:nth-child(4){width:98px}
+.ptable:not(.tlist) th:nth-child(6){width:194px}
+body[data-lang="en"] .ptable:not(.tlist) th:nth-child(1){width:86px}
+body[data-lang="en"] .ptable:not(.tlist) th:nth-child(2){width:94px}
+body[data-lang="en"] .ptable:not(.tlist) th:nth-child(4){width:116px}
 .card .noimg{display:block;aspect-ratio:220/155;background:linear-gradient(135deg,var(--brand-soft),var(--sunk))}
 .card h4{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:3em}
 .ptable td a{color:var(--ink);font-weight:600;text-decoration:none}.ptable td a:hover{color:var(--brand)}
@@ -470,3 +481,14 @@ td .gl{display:block;position:relative;left:-28px;width:calc(100% + 28px)}
 .contact-line .btn{margin-left:auto}
 .contact-line.wrapped .btn{margin-left:0}
 .contact-line .copy{display:inline-grid;place-items:center;width:32px;height:32px;padding:0}
+footer .f-col{container-type:inline-size}
+@container (max-width:600px){footer .f-col .links.cols-2{grid-template-rows:repeat(4,auto)!important}}
+
+/* 글씨형 게시판: 제목 1줄 + … (전체 적용) */
+.ptable.tlist td a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 실적·공지사항만: 화면이 줄어들면 2줄까지 + … */
+@media (max-width:1000px){
+  [data-board="export"] .ptable.tlist td a,
+  [data-board="notice"] .ptable.tlist td a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+}
