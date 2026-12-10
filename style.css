@@ -180,6 +180,7 @@ nav.main>a:hover,nav.main .dd>button:hover,nav.main a.on,nav.main .dd.on>button{
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;min-width:0}
 .panel h3{font-size:19px;margin-bottom:10px}
 .panel p,.panel li{color:var(--muted);font-size:15px}
 .panel ul{margin:0;padding-left:18px;display:grid;gap:4px}
@@ -398,6 +399,7 @@ body[data-lang="ko"] header.top.solid .lang .lang-ko,body[data-lang="en"] header
 @media (max-width:520px){.pager{gap:4.5px}.pager button{min-width:29px;height:29px;border-radius:8px;font-size:10.5px}}
 .ptable{table-layout:fixed}
 .ptable.tlist{min-width:0}
+
 /* 칸 사이 20px (좌우 10px씩), 양끝 여백 20px */
 .ptable th,.ptable td{padding-left:10px;padding-right:10px}
 .ptable th:first-child,.ptable td:first-child{padding-left:20px}
@@ -487,8 +489,61 @@ footer .f-col{container-type:inline-size}
 /* 글씨형 게시판: 제목 1줄 + … (전체 적용) */
 .ptable.tlist td a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* 실적·공지사항만: 화면이 줄어들면 2줄까지 + … */
+/* 실적·공지사항·인허가 Q&A: 화면이 줄어들면 2줄까지 + … */
 @media (max-width:1000px){
   [data-board="export"] .ptable.tlist td a,
-  [data-board="notice"] .ptable.tlist td a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+  [data-board="notice"] .ptable.tlist td a,
+  [data-board="qa"] .ptable.tlist td a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+}
+
+/* 글씨형 게시판 모바일: 머리글 숨기고  번호 | 제목(2줄) / 날짜 · 분류  */
+@media (max-width:520px){
+  .ptable.tlist,.ptable.tlist tbody{display:block}
+  .ptable.tlist thead{display:none}
+  .ptable.tlist tbody tr{display:grid;grid-template-columns:34px auto 1fr;grid-template-areas:"n t t" "n d c";align-items:start;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .ptable.tlist tbody tr:last-child{border-bottom:0}
+  .ptable.tlist tbody td{display:block;padding:0;border:0}
+  .ptable.tlist tbody td:first-child{grid-area:n;color:var(--muted)}
+  .ptable.tlist tbody td:has(a){grid-area:t;margin-left:20px}
+  .ptable.tlist tbody td:last-child{grid-area:d;margin:4px 0 0 20px;font-size:13px;line-height:22px;color:var(--muted)}
+  .ptable.tlist tbody td:not(:first-child):not(:last-child):not(:has(a)){grid-area:c;margin:4px 0 0 10px;font-size:13px;line-height:22px}
+  .ptable.tlist td a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+}
+
+/* 자율홍보게시판 모바일: 번호 | 1줄 회사명 / 2줄 업종·희망비즈니스 / 3줄 국가, 도시 (영어는 도시, 국가) */
+@media (max-width:520px){
+  .ptable:not(.tlist){display:block;min-width:0}
+  .ptable:not(.tlist) thead{display:none}
+  .ptable:not(.tlist) tbody{display:block}
+  .ptable:not(.tlist) tbody tr{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0;row-gap:2px;padding:14px 20px 14px 74px;border-bottom:1px solid var(--line)}
+  .ptable:not(.tlist) tbody tr:last-child{border-bottom:0}
+  .ptable:not(.tlist) tbody tr::after{content:"";order:4;flex-basis:100%;height:0}
+  .ptable:not(.tlist) tbody td{padding:0;border:0;min-width:0;flex:0 1 auto;font-size:13px;line-height:22px;color:var(--muted)}
+  .ptable:not(.tlist) tbody td:empty{display:none}
+
+  /* 번호 (왼쪽) */
+  .ptable:not(.tlist) tbody td:nth-child(1){position:absolute;left:20px;top:14px;width:34px;font-size:14px;line-height:24px}
+  .ptable:not(.tlist) tbody td:nth-child(1):has(.badge){overflow:visible}
+  .ptable:not(.tlist) tbody td:nth-child(1) .badge{font-size:10px;padding:1px 4px;white-space:nowrap}
+  /* 1줄: 회사명 */
+  .ptable:not(.tlist) tbody td:nth-child(5){order:1;flex:1 0 100%;font-size:15px;line-height:24px}
+  /* 2줄: 업종 / 희망비즈니스 */
+  .ptable:not(.tlist) tbody td:nth-child(4){order:2;max-width:45%;margin-right:12px}
+  .ptable:not(.tlist) tbody td:nth-child(6){order:3;flex:1 1 0}
+  .ptable:not(.tlist) tbody td:nth-child(4)::before{content:"업종: "}
+  .ptable:not(.tlist) tbody td:nth-child(6)::before{content:"희망비즈니스: "}
+  /* 3줄: 국가, 도시 */
+  .ptable:not(.tlist) tbody td:nth-child(2){order:5}
+  .ptable:not(.tlist) tbody td:nth-child(3){order:6}
+  .ptable:not(.tlist) tbody td:nth-child(3)::before{content:", ";white-space:pre}
+  .ptable:not(.tlist) tbody td:nth-child(2):empty + td::before{content:none}
+
+  /* 영어: Field / Inquiry, 도시, 국가 순서 */
+  body[data-lang="en"] .ptable:not(.tlist) tbody td:nth-child(4)::before{content:"Field: "}
+  body[data-lang="en"] .ptable:not(.tlist) tbody td:nth-child(6)::before{content:"Inquiry: "}
+  body[data-lang="en"] .ptable:not(.tlist) tbody td:nth-child(3){order:5}
+  body[data-lang="en"] .ptable:not(.tlist) tbody td:nth-child(2){order:6}
+  body[data-lang="en"] .ptable:not(.tlist) tbody td:nth-child(3)::before{content:none}
+  body[data-lang="en"] .ptable:not(.tlist) tbody td:nth-child(2)::before{content:", ";white-space:pre}
+  body[data-lang="en"] .ptable:not(.tlist) tbody td:nth-child(2):has(+ td:empty)::before{content:none}
 }
