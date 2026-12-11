@@ -300,6 +300,24 @@ $$('footer .f-col h4').forEach(h => {
   h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
 });
 
+/* ---------- 좌우 스크롤 영역 가장자리 페이드 (끝 20px 남았을 때부터 서서히) ---------- */
+const FADE = 32, RANGE = 20, edgeSeen = new WeakSet();
+const edgeFade = el => {
+  if (edgeSeen.has(el)) return; edgeSeen.add(el);
+  const upd = () => {
+    const x = el.scrollLeft, max = el.scrollWidth - el.clientWidth, k = v => Math.min(1, Math.max(0, v / RANGE));
+    el.style.setProperty('--fl', FADE * k(x) + 'px');
+    el.style.setProperty('--fr', FADE * k(max - x) + 'px');
+  };
+  el.addEventListener('scroll', upd, { passive: true });
+  const ro = new ResizeObserver(upd); ro.observe(el); if (el.firstElementChild) ro.observe(el.firstElementChild);
+  upd();
+};
+const EDGE_SEL = '.subnav, .htabs, .tbl, .post-body table';
+const scanEdges = root => $$(EDGE_SEL, root).forEach(edgeFade);
+scanEdges(document);
+new MutationObserver(() => scanEdges(document)).observe($('main'), { childList: true, subtree: true });
+
 /* ---------- company years (올해 - 2002) ---------- */
 $$('[data-years]').forEach(e => { e.textContent = new Date().getFullYear() - 2003; });
 addEventListener('hashchange', route); route();
