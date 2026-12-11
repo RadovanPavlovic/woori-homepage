@@ -588,3 +588,5 @@ footer .f-col{container-type:inline-size}
 
 /* 크럼 구분자: 가는 화살표 */
 .crumb .sep{display:inline-block;width:7px;height:7px;margin:0 14px 1px 10px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:.7}
+
+.stats2 b,.grid3 .panel b{font-variant-numeric:tabular-nums!important}
