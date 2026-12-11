@@ -321,6 +321,27 @@ const scanEdges = root => $$(EDGE_SEL, root).forEach(edgeFade);
 scanEdges(document);
 new MutationObserver(() => scanEdges(document)).observe($('main'), { childList: true, subtree: true });
 
+/* ---------- 숫자 카운트 애니메이션: 연도는 올해→2003 감소, 나머지는 0→목표 증가 ---------- */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const thisYear = new Date().getFullYear(), ease = t => 1 - Math.pow(1 - t, 3), DUR = 1600;
+  const info = new WeakMap();
+  const fmt = (n, i) => (i.comma ? n.toLocaleString('en-US') : String(n)) + i.suffix;
+  const run = el => {
+    const i = info.get(el), from = i.year ? thisYear : 0, t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / DUR);
+      el.textContent = fmt(Math.round(from + (i.to - from) * ease(p)), i);
+      if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { rootMargin: '0px 0px -33% 0px', threshold: 0 });
+  $$('.stats2 b, .grid3 .panel b').forEach(el => {
+    const m = el.textContent.trim().match(/^([\d,]+)(.*)$/); if (!m) return;
+    const to = +m[1].replace(/,/g, ''), i = { to, comma: m[1].includes(','), suffix: m[2], year: m[2] === '' && to >= 1900 && to <= 2100 };
+    info.set(el, i); el.textContent = fmt(i.year ? thisYear : 0, i); io.observe(el);
+  });
+})();
+
 /* ---------- company years (올해 - 2002) ---------- */
 $$('[data-years]').forEach(e => { e.textContent = new Date().getFullYear() - 2003; });
 addEventListener('hashchange', route); route();
