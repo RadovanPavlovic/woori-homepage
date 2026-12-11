@@ -299,8 +299,8 @@ addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 400), 
 $$('footer .f-col h4').forEach(h => {
   h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
   const t = () => { if (innerWidth > 760) return; const c = h.parentElement; c.classList.toggle('open'); h.setAttribute('aria-expanded', c.classList.contains('open')); };
-  h.addEventListener('click', t);
-  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  h.addEventListener('click', e => { if (e.target.closest('a')) return; t(); });
+  h.addEventListener('keydown', e => { if (e.target.closest('a')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
 });
 
 /* ---------- 좌우 스크롤 영역 가장자리 페이드 (끝 20px 남았을 때부터 서서히) ---------- */
@@ -342,6 +342,6 @@ new MutationObserver(() => scanEdges(document)).observe($('main'), { childList: 
   });
 })();
 
-/* ---------- company years (올해 - 2002) ---------- */
+/* ---------- company years (올해 - 2003) ---------- */
 $$('[data-years]').forEach(e => { e.textContent = new Date().getFullYear() - 2003; });
 addEventListener('hashchange', route); route();
