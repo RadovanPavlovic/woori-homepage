@@ -458,7 +458,7 @@ body[data-lang="en"] .ptable:not(.tlist) th:nth-child(4){width:116px}
 .post-body .yt{display:block;width:100%;max-width:none;margin:10px 0 28px}
 .post-body .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 
-.phead .wrap > div{position:relative}
+.phead .wrap > div:not(.crumb){position:relative}
 .phead-links{position:absolute;left:0;top:100%;margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 20px;width:max-content;max-width:calc(100vw - 40px)}
 .phead-links .btn{color:#fff!important;background:transparent;border:1px solid rgba(255,255,255,.6)}
 .phead-links .btn:hover{background:rgba(255,255,255,.14)}
@@ -564,3 +564,27 @@ footer .f-col{container-type:inline-size}
   mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
 }
 .subnav::-webkit-scrollbar,.htabs::-webkit-scrollbar,.tbl::-webkit-scrollbar,.post-body table::-webkit-scrollbar{display:none}
+
+/* 담당자 박스(520px 이하): 1줄 [담당자 ........ 온라인 문의]  2줄 [이메일 복사] */
+@media (max-width:520px){
+  .contact-line{padding:16px;gap:10px 8px}
+  .contact-line b{order:1;flex:none;margin-right:6px}
+  .contact-line .btn,.contact-line.wrapped .btn{order:2;flex:none;margin-left:0}
+  .contact-line::after{content:"";order:3;flex-basis:100%;height:0;margin-top:-10px}
+  .contact-line .mono{order:4;flex:0 1 auto;min-width:0;font-size:12px;overflow-wrap:anywhere}
+  .contact-line .copy{order:5;flex:none}
+  .contact-line .btn{padding:6px 14px;font-size:13px}
+}
+
+/* 히어로: 크럼은 맨 위에서 20px 아래 */
+.phead .wrap{position:relative}
+.phead .crumb{position:absolute;top:20px;left:max(20px,env(safe-area-inset-left,0px))}
+
+/* 히어로: 제목처럼 설명·크럼·버튼도 화면 폭에 따라 서서히 줄어듦 */
+.phead p{font-size:clamp(14px,2.1vw,18px)}
+.phead .crumb{font-size:clamp(12px,1.7vw,14px)}
+.phead-links .btn{font-size:clamp(12.5px,1.8vw,14px)}
+@media (max-width:520px){.phead .crumb{display:none}}
+
+/* 크럼 구분자: 가는 화살표 */
+.crumb .sep{display:inline-block;width:7px;height:7px;margin:0 14px 1px 10px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:.7}

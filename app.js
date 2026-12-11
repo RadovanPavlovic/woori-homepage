@@ -71,8 +71,11 @@ $$('[data-tabs]').forEach(tl => {
     if (grp === 'faq') { setFaqCat(page, b.dataset.t); return; }
     $$(`[data-pane="${grp}"]`, page).forEach(p => p.hidden = p.dataset.id !== b.dataset.t); });
 });
+
+/* 히어로의 현재 위치(크럼)를 히어로 맨 위로 분리 */
+$$('.phead').forEach(h => { const c = $('.crumb', h), w = $('.wrap', h); if (c && w) w.prepend(c); });
 $$('section.page[data-page*="svc-"]').forEach(pg => {
-  const box = $('.phead .wrap > div', pg); if (!box) return;
+  const box = $('.phead .wrap > div:not(.crumb)', pg); if (!box) return;
   const links = $$('a.btn[href$="faq"], a.btn[href$="promo"]', pg).sort((a, b) => /faq$/.test(b.getAttribute('href')) - /faq$/.test(a.getAttribute('href')));
   if (!links.length) return;
   const row = document.createElement('div'); row.className = 'phead-links';
