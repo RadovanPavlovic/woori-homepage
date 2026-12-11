@@ -334,7 +334,7 @@ new MutationObserver(() => scanEdges(document)).observe($('main'), { childList: 
       if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => run(e.target), 2000); } }), { rootMargin: '0px 0px -33% 0px', threshold: 0 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => run(e.target), 500); } }), { rootMargin: '0px 0px -33% 0px', threshold: 0 });
   $$('.stats2 b, .grid3 .panel b').forEach(el => {
     const m = el.textContent.trim().match(/^([\d,]+)(.*)$/); if (!m) return;
     const to = +m[1].replace(/,/g, ''), i = { to, comma: m[1].includes(','), suffix: m[2], year: m[2] === '' && to >= 1900 && to <= 2100 };
