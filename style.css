@@ -555,3 +555,12 @@ footer .f-col{container-type:inline-size}
   .hcard .hc-s{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2;min-height:calc(2 * 1.6em)}
   body[data-lang="en"] .hcard .hc-s{-webkit-line-clamp:3;min-height:calc(3 * 1.6em)}
 }
+
+/* 좌우 스크롤 영역: 스크롤바 숨김 + 넘길 수 있는 쪽 가장자리만 페이드 */
+.subnav,.htabs,.tbl,.post-body table{
+  --fl:0px;--fr:0px;
+  scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
+}
+.subnav::-webkit-scrollbar,.htabs::-webkit-scrollbar,.tbl::-webkit-scrollbar,.post-body table::-webkit-scrollbar{display:none}
