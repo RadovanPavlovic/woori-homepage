@@ -345,3 +345,26 @@ new MutationObserver(() => scanEdges(document)).observe($('main'), { childList: 
 /* ---------- company years (올해 - 2003) ---------- */
 $$('[data-years]').forEach(e => { e.textContent = new Date().getFullYear() - 2003; });
 addEventListener('hashchange', route); route();
+
+/* ---------- 홈 팝업(영상): '오늘 하루 보지 않기' / 닫기 ---------- */
+(() => {
+  const pop = $('#wcPop'); if (!pop) return;
+  const KEY = 'wc-pop-hide', d = new Date(), today = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const set = () => { try { localStorage.setItem(KEY, today); } catch (e) {} };
+  const frame = $('iframe', pop);
+  const esc = e => { if (e.key === 'Escape') close(false); };
+  const close = hideToday => { if (hideToday) set(); pop.hidden = true; frame.src = 'about:blank'; document.removeEventListener('keydown', esc); };
+  const open = () => {
+    const en = document.body.dataset.lang === 'en';
+    const title = en ? 'PT Woori Consulting Introducing Video' : '우리컨설팅 회사 소개 영상';
+    $('.wc-vp-title', pop).textContent = title;
+    pop.setAttribute('aria-label', title);
+    frame.title = title;
+    $('[data-pop-today]', pop).textContent = en ? "Don't show again today" : '오늘 하루 보지 않기';
+    $('.wc-x', pop).setAttribute('aria-label', en ? 'Close' : '닫기');
+    frame.src = frame.dataset.src; pop.hidden = false; document.addEventListener('keydown', esc); $('.wc-x', pop).focus();
+  };
+  pop.addEventListener('click', e => { if (e.target.closest('[data-pop-today]')) close(true); else if (e.target.closest('[data-pop-close]')) close(false); });
+  if (get() !== today && pages.some(p => !p.hidden && p.dataset.page.endsWith('home'))) open();
+})();
