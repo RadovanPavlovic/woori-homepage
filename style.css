@@ -321,8 +321,9 @@ body.lock{overflow:hidden}
 .mrow a:hover{color:var(--brand)}
 .menu-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;background:var(--hero);color:var(--on-hero);border-radius:16px;padding:24px 28px}  /* 변경: align-items center → flex-end */
 .menu-foot b{display:block;margin-bottom:6px}
-.menu-foot div{display:grid;gap:0;line-height:1.6;font-size:14px;color:var(--on-hero-muted)} .menu-foot b{color:var(--on-hero);font-family:var(--f-display);font-size:16px}  /* 변경: gap 2px → 0, line-height 추가 */
-.menu-foot .btn{align-self:flex-end}
+.menu-foot div{display:grid;gap:0;line-height:1.6;font-size:14px;color:var(--on-hero-muted)}
+.menu-foot b{color:var(--on-hero);font-family:var(--f-display);font-size:16px}  /* 변경: gap 2px → 0, line-height 추가 */
+.menu-foot .btn{align-self:flex-end;flex:none;margin-left:auto;padding:8px 16px;font-size:14px}
 .menu-foot .bar{font-style:normal;margin:0 4px}
 @keyframes slideIn{from{transform:translateX(40px)}to{transform:none}}
 @keyframes fadeIn{from{background:rgba(5,12,24,0)}}
@@ -620,3 +621,41 @@ a[href^="tel:"]:hover,a[href^="mailto:"]:hover{text-decoration:underline}
 @media (hover:none) and (pointer:coarse){
   .form input,.form select,.form textarea,.bsearch,.faq-tools input{font-size:16px}
 }
+
+/* 문의 페이지: 오른쪽 폼 상자가 왼쪽 높이에 맞춰 늘어나고, 문의내용 칸이 남는 높이를 채움 */
+.grid2 > .block > .panel:has(> form.form){display:flex;flex-direction:column}
+.grid2 > .block > .panel > form.form{flex:1;grid-template-rows:auto auto auto 1fr auto}
+.grid2 > .block > .panel > form.form label:has(textarea){grid-template-rows:auto 1fr}
+
+/* 문의 페이지 왼쪽: 한 장짜리 정보 상자, 1열 5행 (구분선은 좌우 여백을 두고 안쪽에만) */
+.panel.info{display:flex;flex-direction:column;padding:0}
+.panel.info section{position:relative;padding:16px 26px;min-width:0}
+.panel.info > section:first-child{padding-top:24px}
+.panel.info .info-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;flex:1}
+.panel.info .info-grid section::before{content:"";position:absolute;top:0;left:26px;right:26px;border-top:1px solid var(--line)}
+.panel.info .bar{font-style:normal;margin:0 8px;color:var(--muted)}
+
+/* 전화번호 두 개 사이 구분선(|) */
+.panel.info .bar{font-style:normal;margin:0 8px;color:var(--muted)}
+
+/* 폼 아래 기본 여백 제거 + 폼 상자 아래 여백을 왼쪽(26px)과 동일하게 */
+.form{margin:0}
+.grid2 > .block > .panel:has(> form.form){padding-bottom:26px}
+
+/* 폼: 입력칸이 상자보다 넓어지지 않도록 */
+.form{grid-template-columns:minmax(0,1fr)}
+.form .r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form label{min-width:0}
+.form input,.form select,.form textarea{width:100%;min-width:0}
+
+/* FAQ: + / − 대신 화살표 (열리면 뒤집힘) */
+details.q summary::after,
+details.q[open] summary::after{
+  content:"";font-size:0;
+  top:50%;right:22px;margin-top:-6px;
+  width:8px;height:8px;
+  border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);
+  transform:rotate(45deg);
+  transition:transform .2s;
+}
+details.q[open] summary::after{transform:rotate(-135deg)}
