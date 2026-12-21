@@ -659,3 +659,8 @@ details.q[open] summary::after{
   transition:transform .2s;
 }
 details.q[open] summary::after{transform:rotate(-135deg)}
+
+/* 글씨형 게시판 전체: 줄 어디를 눌러도 글로 이동 */
+.ptable tbody tr{position:relative}
+.ptable td a::after{content:"";position:absolute;inset:0}
+.ptable tbody tr:hover td{background:var(--sunk)}
